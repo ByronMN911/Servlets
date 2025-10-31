@@ -1,0 +1,157 @@
+    <!--
+    Autor: Byron Melo
+    Fecha: 30/10/2025
+    Versión: 1.0
+    Descripción: Página principal de la aplicación web que permite enviar parámetros
+    a los Servlets mediante enlaces (metodo GET) y formularios (método POST).
+    -->
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Página Principal - Servlets</title>
+        <!--Se agregan estilos dentro de una etiqueta <style> para las diferentes etiquetas del Index.html-->
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f5f6fa;
+                color: #2f3640;
+                text-align: center;
+                padding: 40px;
+            }
+
+            h1 {
+                color: #273c75;
+            }
+
+            a {
+                color: #0097e6;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+            form {
+                background-color: #ffffff;
+                border-radius: 10px;
+                padding: 25px;
+                width: 350px;
+                margin: 30px auto;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                text-align: left;
+            }
+
+            label {
+                font-weight: bold;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            input {
+                width: 100%;
+                padding: 8px;
+                margin-bottom: 15px;
+                border: 1px solid #dcdde1;
+                border-radius: 6px;
+            }
+
+            button {
+                background-color: #0097e6;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 6px;
+                cursor: pointer;
+                width: 100%;
+                font-size: 16px;
+            }
+
+            button:hover {
+                background-color: #40739e;
+            }
+        </style>
+    </head>
+    <body>
+
+    <!-- Encabezado principal de la página -->
+    <h1>Bienvenido</h1>
+    <p>Selecciona una opción o llena el formulario para enviar datos al Servlet.</p>
+
+    <!--
+    Enlace que envía parámetros al Servlet "holaServlet" mediante el metodo GET.
+    Los parámetros se agregan a la URL después del signo "?" y se separan con "&".
+    "saludo", "nombre" e "id" son las claves (keys) que el Servlet puede recibir
+    usando req.getParameter("nombreClave").
+    -->
+    <a href="/holamundo/holaServlet?saludo=hola&nombre=Byron&id=123">Saludar desde el Servlet</a>
+
+    <br><br>
+
+    <!--
+    Enlace que envía un solo parámetro (id) al Servlet, este es "parametros".
+    La clase GetParametros.java está configurada con la anotación
+    @WebServlet("/parametros"), por lo tanto esta URL accede a dicho Servlet.
+    -->
+
+    <!--
+    La etiqueta <a> en HTML es el elemento de ancla (anchor) y se utiliza para
+    crear hipervínculos o enlaces que permiten navegar entre páginas web o recursos.
+    -->
+    <a href="/holamundo/parametros?id=123">Enviar ID</a>
+
+    <br><br>
+
+    <!--
+    Formulario HTML que permite capturar información de un usuario.
+    Los datos se enviarán al Servlet "holaServlet" mediante el metodo POST.
+    Cada campo tiene un atributo "name" que servirá como clave para
+    obtener el valor desde el Servlet con req.getParameter("nombreCampo").
+
+    href es el atributo más importante de la etiqueta <a> y significa "Hypertext Reference"
+    (Referencia de Hipertexto). Este atributo especifica la URL o destino al que llevará el
+    enlace cuando el usuario haga clic en él.
+    -->
+    <form action="/holamundo/holaServlet" method="post">
+
+        <!-- Campo de texto para el nombre -->
+        <label for="nombre">Nombre: </label>
+        <input type="text" id="nombre" name="nombreU" required>
+        <br>
+
+        <!-- Campo de texto para el apellido -->
+        <label for="apellido">Apellido: </label>
+        <input type="text" id="apellido" name="apellidoU" required>
+        <br>
+
+        <!-- Campo de texto para la dirección -->
+        <label for="direccion">Dirección: </label>
+        <input type="text" id="direccion" name="direccionU" required>
+        <br>
+
+        <!-- Campo de texto para la cédula -->
+        <label for="cedula">Cédula: </label>
+        <input type="text" id="cedula" name="cedulaU" required>
+        <br>
+
+        <!-- Campo de texto para la fecha de nacimiento -->
+        <label for="fechaNacimiento">Fecha de Nacimiento (YYYY-MM-DD): </label>
+        <input type="text" id="fechaNacimiento" name="fechaNacimientoU" required>
+        <br><br>
+
+        <!--
+        Botón que envía los datos al Servlet.
+        Al hacer clic, los valores del formulario se envían mediante el metodo POST
+        a la URL especificada en el atributo "action".
+        -->
+
+        <button type="submit">Enviar</button>
+
+
+    </form>
+
+    </body>
+    </html>
